@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="lantern-mark" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p>Spot the difference</p>
+      </div>
+    </div>
+    <div class="hud-stats" role="status" aria-live="polite">
+      <div class="stat counter-stat">
+        <span class="stat-label" id="counter-label">Differences</span>
+        <strong id="counter">0 / 8 found</strong>
+        <span class="stat-sub" id="remain">8 still hiding</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Time</span>
+        <strong id="clock">3:00</strong>
+        <span class="stat-sub" id="time-note">before the lanterns dim</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Score</span>
+        <strong id="score">0</strong>
+        <span class="stat-sub" id="streak">streak ×1</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Scene</span>
+        <strong id="scene-name">Harbour Dawn</strong>
+        <span class="stat-sub" id="scene-sub">Level 1 of 6 · Gentle</span>
+      </div>
+    </div>
+    <div class="hud-actions">
+      <button id="hint-btn" type="button">Hint <span id="hint-count">3</span></button>
+      <button id="pause-btn" type="button">Pause</button>
+      <button id="restart-btn" type="button">Restart</button>
+    </div>
+  </header>
+
+  <div id="timer-track" aria-hidden="true"><div id="timer-fill"></div></div>
+  <div id="found-pips" aria-hidden="true"></div>
+
+  <section id="panels">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag">Original</span><span class="panel-note">study it first</span></figcaption>
+      <canvas id="panel-a" width="560" height="420"></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag twin">Twin</span><span class="panel-note">click what changed</span></figcaption>
+      <canvas id="panel-b" width="560" height="420"></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div class="overlay-card">
+        <p class="overlay-kicker" id="overlay-kicker">Scene complete</p>
+        <h2 id="overlay-title">Every lantern lit</h2>
+        <p id="overlay-body"></p>
+        <div class="overlay-stars" id="overlay-stars" aria-hidden="true"></div>
+        <button id="overlay-btn" type="button">Next scene</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="bottombar">
+    <nav id="level-dots" aria-label="Scenes"></nav>
+    <p id="message">Click a difference on either picture. Wrong clicks cost 5 seconds.</p>
+    <p class="keys">Keys: <kbd>←↑↓→</kbd> aim · <kbd>Enter</kbd> mark · <kbd>H</kbd> hint · <kbd>P</kbd> pause</p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
